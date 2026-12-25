@@ -3,3 +3,4 @@ node_modules/
 tools/._*
 tools/log/
 node_modules
+*.log
