@@ -1,0 +1,8 @@
+{
+  "name": "dollhouse",
+  "private": true,
+  "scripts": {
+    "test": "for i in 1 2 3 5 6 7; do node tools/live.cjs phone $i noembed || exit 1; done"
+  },
+  "devDependencies": { "playwright": "*", "three": "0.170.0" }
+}

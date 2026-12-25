@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<title>娃娃屋</title>
+<meta name="claude:search" content="可以自己佈置的 3D 娃娃屋：四個房間，把木質桌椅、植栽、毯子、地毯、燈和小物拖進去，旋轉、換木色與布色。書櫃會自動放上書影音紀錄裡讀完的書，點書背看心得；還能養會散步睡覺的貓咪、鴿子和虎皮鸚鵡。粉膚色背景、木造小屋、柔和光線。類似模擬市民的佈置模式、動物森友會的房間、dollhouse 裝潢遊戲。">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Huninn&display=swap">
+<link rel="stylesheet" href="style.css">
+<script type="importmap">{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.min.js","three/addons/":"https://cdn.jsdelivr.net/npm/three@0.170.0/examples/jsm/"}}</script>
+</head>
+<body>
+<canvas id="c" aria-label="娃娃屋，拖曳可以轉動，點家具可以移動"></canvas>
+<header>
+  <h1>娃娃屋</h1>
+  <div id="views" role="group" aria-label="看哪裡"></div>
+</header>
+<div id="side">
+  <button id="b-books">我的書</button>
+  <button id="b-pets">寵物</button>
+  <button id="b-room">牆面地板</button>
+  <button id="b-time">白天</button>
+</div>
+<div id="tool" hidden>
+  <strong id="t-name"></strong>
+  <div id="t-sw" role="group" aria-label="換顏色"></div>
+  <div class="row"><button id="t-left" aria-label="向左轉">左轉</button><button id="t-right" aria-label="向右轉">右轉</button><button id="t-copy">複製</button><button id="t-del">收走</button><button id="t-ok" class="go">完成</button></div>
+</div>
+<footer id="shelf" class="shut">
+  <div class="row bar"><button id="b-open" aria-expanded="false">打開家具</button><span id="hint" role="status"></span><button id="b-undo" disabled>復原</button><button id="b-redo" disabled>重做</button></div>
+  <div id="cats" role="group" aria-label="家具分類"></div>
+  <div id="items"></div>
+</footer>
+
+<dialog id="d-books" aria-labelledby="h-books">
+  <div class="row top"><h2 id="h-books">我的書</h2><button data-close>關閉</button></div>
+  <p id="bk-sum"></p>
+  <div class="row"><button id="bk-log" class="go" hidden>打開書影音紀錄</button><button id="bk-sync" hidden>重新整理書櫃</button><label class="btn" for="bk-file" tabindex="0">匯入備份檔</label><input id="bk-file" type="file" accept=".zip,.json,application/zip,application/json"><button id="bk-new">手動加一本</button></div>
+  <p id="bk-msg" role="status"></p>
+  <form id="bk-form" hidden>
+    <label>書名<input id="f-title" required maxlength="120"></label>
+    <label>作者<input id="f-by" maxlength="120"></label>
+    <label>讀完日期<input id="f-date" type="date"></label>
+    <label>評分<select id="f-rate"><option value="">還沒評</option><option value="5">5 分</option><option value="4">4 分</option><option value="3">3 分</option><option value="2">2 分</option><option value="1">1 分</option></select></label>
+    <label>心得<textarea id="f-note" rows="4" maxlength="5000"></textarea></label>
+    <div class="row"><button class="go">放上書櫃</button><button type="button" id="f-cancel">取消</button></div>
+  </form>
+  <input id="bk-find" type="search" placeholder="找書名或作者" aria-label="找書名或作者" hidden>
+  <ul id="bk-list"></ul>
+  <p><button id="bk-back" hidden></button></p>
+</dialog>
+<dialog id="d-log" aria-labelledby="h-log"><div class="row top"><h2 id="h-log">書影音紀錄</h2><button data-close>關閉</button></div><p id="log-msg" role="status">在這裡標成讀完的書，會直接上架。</p><div id="log-box"></div></dialog>
+<div id="log-bg" aria-hidden="true" inert></div>
+<dialog id="d-book" aria-labelledby="one-t"><div class="row top"><h2 id="one-t"></h2><button data-close>關閉</button></div><p id="one-by"></p><div id="one-notes"></div><div class="row"><button id="one-del">從書櫃拿掉</button></div></dialog>
+<dialog id="d-pets" aria-labelledby="h-pets">
+  <div class="row top"><h2 id="h-pets">寵物</h2><button data-close>關閉</button></div>
+  <ul id="pet-list"></ul>
+  <form id="pet-form">
+    <h3>帶一隻回家</h3>
+    <div id="pet-pick" role="radiogroup" aria-label="選一隻"></div>
+    <label><span id="p-lab">名字</span><input id="p-name" maxlength="12" placeholder="幫牠取名字"></label>
+    <label id="p-two" hidden>黃綠那隻的名字<input id="p-name2" maxlength="12" placeholder="幫牠取名字"></label>
+    <p id="p-full" role="alert" hidden>房子裡最多住八隻，已經住不下了。</p>
+    <button class="go">帶牠回家</button>
+  </form>
+</dialog>
+<dialog id="d-room" aria-labelledby="h-room"><div class="row top"><h2 id="h-room">牆面地板</h2><button data-close>關閉</button></div><h3>牆面</h3><div id="rm-wall" class="sw"></div><h3>地板</h3><div id="rm-floor" class="sw"></div><p><button id="rm-clear">清空這個房間的家具</button></p></dialog>
+<div id="load"><p id="load-t" role="status">正在蓋房子</p><div><i id="load-b"></i></div></div>
+<script type="module" src="main.js"></script>
+</body>
+</html>
