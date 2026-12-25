@@ -1,0 +1,20 @@
+error Failed to load resource: net::ERR_FAILED
+warning [.WebGL-0x34fc011e0000]GL Driver Message (OpenGL, Performance, GL_CLOSE_PATH_NV, High): GPU stall due to ReadPixels
+warning [.WebGL-0x34fc011e0000]GL Driver Message (OpenGL, Performance, GL_CLOSE_PATH_NV, High): GPU stall due to ReadPixels
+warning [.WebGL-0x34fc011e0000]GL Driver Message (OpenGL, Performance, GL_CLOSE_PATH_NV, High): GPU stall due to ReadPixels
+warning [.WebGL-0x34fc011e0000]GL Driver Message (OpenGL, Performance, GL_CLOSE_PATH_NV, High): GPU stall due to ReadPixels (this message will no longer repeat)
+通過 選一對時有兩個名字欄 
+通過 一對都搬進來 已存檔
+通過 房間1 三分鐘 {"room":1,"out":0,"nan":0,"靠一起":"87%","在高處":"87%","bad":0,"最久分開秒":7,"acts":"air snug stand"}
+通過 房間3 三分鐘 {"room":3,"out":0,"nan":0,"靠一起":"91%","在高處":"27%","bad":0,"最久分開秒":5,"acts":"air peck snug stand"}
+通過 房間5 三分鐘 {"room":5,"out":0,"nan":0,"靠一起":"89%","在高處":"0%","bad":0,"最久分開秒":10,"acts":"air peck rest snug stand walk"}
+通過 房間7 三分鐘 {"room":7,"out":0,"nan":0,"靠一起":"91%","在高處":"49%","bad":0,"最久分開秒":5,"acts":"air peck snug stand"}
+通過 房間9 三分鐘 {"room":9,"out":0,"nan":0,"靠一起":"90%","在高處":"70%","bad":0,"最久分開秒":5,"acts":"air peck snug stand"}
+通過 房間11 三分鐘 {"room":11,"out":0,"nan":0,"靠一起":"89%","在高處":"0%","bad":0,"最久分開秒":6,"acts":"air peck snug stand"}
+通過 房間13 三分鐘 {"room":13,"out":0,"nan":0,"靠一起":"90%","在高處":"15%","bad":0,"最久分開秒":5,"acts":"air peck snug stand"}
+通過 換房間會一起搬 
+通過 餵一隻兩隻都來吃 
+error Failed to load resource: net::ERR_FAILED
+通過 重開後牠們還在 
+通過 滿八隻會說明 
+全部通過

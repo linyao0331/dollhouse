@@ -15,8 +15,8 @@ button:disabled{opacity:.45;cursor:default}
 header{position:fixed;left:0;right:0;top:0;padding:14px 16px;display:grid;gap:10px;justify-items:start;pointer-events:none}
 header h1{color:#3b2430}:root[data-t=night] header h1{color:#fff4ea}
 #views{display:flex;gap:4px;background:var(--card);padding:4px;border-radius:18px;pointer-events:auto;max-width:calc(100vw - 32px);overflow-x:auto}
-#views button{background:none;padding:6px 11px}#views [aria-pressed=true]{background:var(--go)}
-#side{position:fixed;left:16px;right:16px;top:116px;display:grid;grid-template-columns:repeat(4,auto);justify-content:start;gap:6px;pointer-events:none}#side button{background:var(--card);padding:6px 11px;pointer-events:auto}
+#views button{flex:none;background:none;padding:6px 11px}#views [aria-pressed=true]{background:var(--go)}
+#side{position:fixed;left:16px;right:16px;top:116px;display:grid;grid-template-columns:repeat(5,auto);justify-content:start;gap:6px;pointer-events:none}#side button{background:var(--card);padding:6px 11px;pointer-events:auto}
 #shelf{position:fixed;left:0;right:0;bottom:0;background:var(--card);border-radius:24px 24px 0 0;padding:10px 12px calc(10px + env(safe-area-inset-bottom,0px));display:grid;gap:8px}
 #shelf .bar{flex-wrap:nowrap}#hint{flex:1;font-size:14px;line-height:1.35;color:var(--dim);text-align:center}
 #shelf.shut #cats,#shelf.shut #items{display:none}
@@ -45,4 +45,15 @@ ul{list-style:none;padding:0;margin:10px 0 0;display:grid;gap:6px}#bk-list butto
 @media(min-width:760px){#shelf{left:50%;right:auto;transform:translateX(-50%);width:min(980px,calc(100vw - 32px));bottom:14px;border-radius:24px}header{padding:20px 24px}h1{font-size:40px}#side{top:20px;right:24px;left:auto}#side button{min-width:92px}}
 @media(prefers-reduced-motion:reduce){*{transition:none!important}}
 #log-bg{position:fixed;left:0;top:0;width:360px;height:480px;opacity:0;pointer-events:none;z-index:-1;overflow:hidden}#log-bg>div{height:480px}
+select{width:auto}#rooms{flex:none;border:0;background:var(--soft);border-radius:14px;padding:6px 8px;width:104px}#rooms.on{background:var(--go);color:#fff}#rooms option,#rooms optgroup{background:var(--card);color:var(--ink)}
+#t-room{min-width:130px;flex:1;background:var(--soft);border:0}#tool .row>label{display:block;white-space:nowrap}
+#walkbar,#stick{display:none}.walk #walkbar{display:flex;gap:8px;align-items:center;position:fixed;left:50%;transform:translateX(-50%);bottom:calc(84px + env(safe-area-inset-bottom,0px));pointer-events:none}#where{background:var(--card);padding:8px 14px;border-radius:14px;white-space:nowrap}#where:empty{display:none}#walkbar button{pointer-events:auto;background:var(--go);color:#fff}
+#stick{position:fixed;left:18px;bottom:calc(146px + env(safe-area-inset-bottom,0px));width:120px;height:120px;border-radius:50%;background:#fffdfab8;border:2px solid #fffdfa;touch-action:none}#stick i{position:absolute;left:36px;top:36px;width:44px;height:44px;border-radius:50%;background:var(--go)}
+.walk #cats,.walk #items{display:none}@media(pointer:coarse){.walk #stick{display:block}}
+#bar-garden{position:fixed;left:50%;transform:translateX(-50%);bottom:var(--sh,90px);display:flex;gap:6px;background:var(--card);padding:6px;border-radius:20px}
+.meter{height:14px;border-radius:7px;background:var(--soft);overflow:hidden;margin-bottom:8px}.meter i{display:block;height:100%;background:#7f9a5c;border-radius:7px}
+.check{display:flex!important;align-items:center;gap:10px!important;min-height:44px;margin-top:10px}.check input{width:22px;min-height:22px;height:22px;accent-color:var(--go)}
+#pl-seeds button{text-align:start}#bag-list li{display:flex;align-items:center;gap:10px;background:var(--soft);border-radius:14px;padding:6px 6px 6px 14px;min-height:56px}#bag-list i{width:20px;height:20px;border-radius:50%;background:var(--d)}#bag-list span{flex:1}#bag-list button{background:var(--card)}
+#cf-svg{display:block;width:min(300px,100%);margin:0 auto 8px}#cf-text{text-align:center;min-height:3em}#cf-pick,#cf-done{justify-content:center}.big{width:100%;min-height:64px;font-size:20px;touch-action:none;user-select:none;-webkit-user-select:none}.grind #cf-mill{animation:shake .12s infinite alternate}@keyframes shake{from{transform:translate(-1px,0)}to{transform:translate(2px,1px)}}
 #d-log{width:min(760px,calc(100vw - 16px));padding:14px}#log-box>div{height:min(70dvh,820px)}
+@media(max-width:759px){#views button{padding:6px 7px}#rooms{width:86px;padding:6px 4px}}

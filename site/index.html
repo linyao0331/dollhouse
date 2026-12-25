@@ -2,22 +2,23 @@
 <html lang="zh-Hant">
 <head>
 <meta charset="utf-8">
-<title>娃娃屋</title>
-<meta name="claude:search" content="可以自己佈置的 3D 娃娃屋：四個房間，把木質桌椅、植栽、毯子、地毯、燈和小物拖進去，旋轉、換木色與布色。書櫃會自動放上書影音紀錄裡讀完的書，點書背看心得；還能養會散步睡覺的貓咪、鴿子和虎皮鸚鵡。粉膚色背景、木造小屋、柔和光線。類似模擬市民的佈置模式、動物森友會的房間、dollhouse 裝潢遊戲。">
+<title>夢想之家娃娃屋</title>
+<meta name="claude:search" content="可以自己佈置、也可以走進去逛的 3D 夢想之家：每層約四十坪的兩層木屋，客廳、廚房、大書房、賽車模擬器工作室、兩間臥室、冥想室、前廊、院子和菜園。養貓、鴿子和虎皮鸚鵡，種菜種花、泡手沖咖啡，書櫃連動書影音紀錄。類似模擬市民、動物森友會、dollhouse 裝潢遊戲。">
 <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Huninn&display=swap">
 <link rel="stylesheet" href="style.css">
 <script type="importmap">{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.min.js","three/addons/":"https://cdn.jsdelivr.net/npm/three@0.170.0/examples/jsm/"}}</script>
 </head>
 <body>
-<canvas id="c" aria-label="娃娃屋，拖曳可以轉動，點家具可以移動"></canvas>
+<canvas id="c" tabindex="0" aria-label="夢想之家，拖曳可以轉動；走進去時用方向鍵或 WASD 走路"></canvas>
 <header>
-  <h1>娃娃屋</h1>
-  <div id="views" role="group" aria-label="看哪裡"></div>
+  <h1>夢想之家</h1>
+  <div id="views" role="group" aria-label="看哪裡"><select id="rooms" aria-label="選房間"></select></div>
 </header>
 <div id="side">
   <button id="b-books">我的書</button>
   <button id="b-pets">寵物</button>
+  <button id="b-coffee">泡咖啡</button>
   <button id="b-room">牆面地板</button>
   <button id="b-time">白天</button>
 </div>
@@ -25,7 +26,11 @@
   <strong id="t-name"></strong>
   <div id="t-sw" role="group" aria-label="換顏色"></div>
   <div class="row"><button id="t-left" aria-label="向左轉">左轉</button><button id="t-right" aria-label="向右轉">右轉</button><button id="t-copy">複製</button><button id="t-del">收走</button><button id="t-ok" class="go">完成</button></div>
+  <div class="row"><label for="t-room">搬到</label><select id="t-room"></select><button id="t-brew" class="go" hidden>泡咖啡</button></div>
 </div>
+<div id="walkbar"><p id="where" role="status"></p><button id="b-stand" hidden>站起來</button></div>
+<div id="stick" aria-hidden="true"><i></i></div>
+<div id="bar-garden" hidden><button id="g-water" class="go">全部澆水</button><button id="g-pick">收成</button><button id="g-bag">採收籃</button><button id="g-close" hidden>離開</button></div>
 <footer id="shelf" class="shut">
   <div class="row bar"><button id="b-open" aria-expanded="false">打開家具</button><span id="hint" role="status"></span><button id="b-undo" disabled>復原</button><button id="b-redo" disabled>重做</button></div>
   <div id="cats" role="group" aria-label="家具分類"></div>
@@ -64,6 +69,13 @@
     <button class="go">帶牠回家</button>
   </form>
 </dialog>
+<dialog id="d-plot" aria-labelledby="h-plot"><div class="row top"><h2 id="h-plot"></h2><button data-close>關閉</button></div>
+  <div id="pl-grow"><div class="meter"><i id="pl-bar"></i></div><p id="pl-text"></p><div class="row"><button id="pl-pick" class="go">收成</button><button id="pl-water" class="go">澆水</button><button id="pl-dig">挖掉重種</button></div></div>
+  <div id="pl-seeds"><h3>蔬菜水果</h3><div id="pl-veg" class="sw"></div><h3>花</h3><div id="pl-flower" class="sw"></div></div><label id="pl-all" class="check"><input id="pl-bed" type="checkbox">這一畦的空格都種這個</label></dialog>
+<dialog id="d-bag" aria-labelledby="h-bag"><div class="row top"><h2 id="h-bag">採收籃</h2><button data-close>關閉</button></div><p id="bag-none">還沒有收成。點菜園裡的泥土播種，長好就能採。</p><ul id="bag-list"></ul><p><button id="bag-veg" class="go">拿三份蔬果裝成一籃</button></p></dialog>
+<dialog id="d-coffee" aria-labelledby="h-coffee"><div class="row top"><h2 id="h-coffee">泡一杯咖啡</h2><button data-close>關閉</button></div>
+  <svg id="cf-svg" viewBox="0 0 240 230" aria-hidden="true"><path d="M30 212h180v9H30z" fill="#a8754c"/><clipPath id="cf-c"><path d="M88 128h64l14 60q2 16-14 16H88q-16 0-14-16z"/></clipPath><g clip-path="url(#cf-c)"><rect id="cf-liq" x="60" y="196" width="120" height="0"/></g><path d="M88 128h64l14 60q2 16-14 16H88q-16 0-14-16z" fill="#dfeee9" fill-opacity=".35" stroke="#8fa79c" stroke-width="3"/><path d="M166 146q24 0 20 22t-18 20" fill="none" stroke="#8fa79c" stroke-width="5"/><path d="M84 122h72" stroke="#a8754c" stroke-width="7" stroke-linecap="round"/><path id="cf-drip" d="M120 118v24" stroke="#7d4c2c" stroke-width="4" stroke-linecap="round" opacity="0"/><path d="M72 62h96l-34 54h-28z" fill="#fbf8f2" stroke="#d8c7b4" stroke-width="3"/><path id="cf-bed" d="M88 80h64l-22 32h-20z" opacity="0"/><path id="cf-water" d="M120 26q4 26 0 52" fill="none" stroke="#9fc4d6" stroke-width="5" stroke-linecap="round" opacity="0"/><g id="cf-mill"><path d="M22 112h40l5 92H17z" fill="#a8754c"/><path d="M26 112q16-24 32 0z" fill="#c19a5c"/><path d="M42 98V84h26" fill="none" stroke="#6b625a" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/><circle cx="68" cy="82" r="6" fill="#7d4c2c"/></g></svg>
+  <p id="cf-text" role="status"></p><div id="cf-pick" class="sw"></div><button id="cf-hold" class="go big"></button><div id="cf-done" class="row"><button id="cf-sit" class="go">端到前廊坐著喝</button><button id="cf-put">放在旁邊</button></div></dialog>
 <dialog id="d-room" aria-labelledby="h-room"><div class="row top"><h2 id="h-room">牆面地板</h2><button data-close>關閉</button></div><h3>牆面</h3><div id="rm-wall" class="sw"></div><h3>地板</h3><div id="rm-floor" class="sw"></div><p><button id="rm-clear">清空這個房間的家具</button></p></dialog>
 <div id="load"><p id="load-t" role="status">正在蓋房子</p><div><i id="load-b"></i></div></div>
 <script type="module" src="main.js"></script>
